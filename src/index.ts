@@ -1,8 +1,9 @@
+import express from 'express';
 import { createApp } from './create-app';
 import { config } from './config';
 import { prisma } from './lib/prisma';
 
-const app = createApp();
+const app: express.Express = createApp();
 
 // On Vercel the exported app is invoked as a serverless function;
 // locally (or on a regular Node host) we start an HTTP server.
