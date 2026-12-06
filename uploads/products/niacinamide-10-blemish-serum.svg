@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset=".5" stop-color="#c9971c"/><stop offset="1" stop-color="#8a6510"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9d7a8"/><stop offset=".55" stop-color="#e6f3dc"/><stop offset="1" stop-color="#b9d7a8"/></linearGradient><radialGradient id="bg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#f6eadb"/></radialGradient></defs>
+  <rect width="500" height="500" fill="url(#bg)"/>
+  <circle cx="250" cy="250" r="190" fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".5"/>
+  <ellipse cx="250" cy="410" rx="120" ry="12" fill="#000" opacity=".08"/>
+  <g transform="translate(120 400) rotate(-20) scale(1.2)"><path d="M0 0 C 18 -30 52 -34 70 -20 C 52 -2 24 8 0 0 Z" fill="#3f7a46"/><path d="M0 0 C 24 -12 46 -18 70 -20" stroke="#2c5a31" stroke-width="1.5" fill="none"/></g><g transform="translate(380 400) rotate(200) scale(1.1)"><path d="M0 0 C 18 -30 52 -34 70 -20 C 52 -2 24 8 0 0 Z" fill="#3f7a46"/><path d="M0 0 C 24 -12 46 -18 70 -20" stroke="#2c5a31" stroke-width="1.5" fill="none"/></g>
+  
+        <rect x="232" y="88" width="36" height="70" rx="16" fill="#2b2b2b"/>
+        <rect x="222" y="150" width="56" height="40" rx="6" fill="url(#g)"/>
+        <rect x="190" y="186" width="120" height="210" rx="22" fill="url(#b)"/>
+        <rect x="200" y="196" width="16" height="180" rx="8" fill="#fff" opacity=".35"/>
+        
+    <rect x="202" y="245" width="96" height="92" rx="6" fill="#fffdf8" opacity=".95"/>
+    <text x="250" y="283" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="url(#g)" font-weight="bold">Glow</text>
+    <text x="250" y="303" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#2f5d34">by Maria</text>
+    <text x="250" y="323" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.5" fill="#6b5a3a">NIACINAMIDE 10%</text>
+  <path d="M400 110 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="url(#g)"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset=".5" stop-color="#c9971c"/><stop offset="1" stop-color="#8a6510"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2b8c0"/><stop offset=".55" stop-color="#fde3e6"/><stop offset="1" stop-color="#f2b8c0"/></linearGradient><radialGradient id="bg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#f6eadb"/></radialGradient></defs>
+  <rect width="500" height="500" fill="url(#bg)"/>
+  <circle cx="250" cy="250" r="190" fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".5"/>
+  <ellipse cx="250" cy="410" rx="120" ry="12" fill="#000" opacity=".08"/>
+  <g transform="translate(120 400) rotate(-20) scale(1.2)"><path d="M0 0 C 18 -30 52 -34 70 -20 C 52 -2 24 8 0 0 Z" fill="#3f7a46"/><path d="M0 0 C 24 -12 46 -18 70 -20" stroke="#2c5a31" stroke-width="1.5" fill="none"/></g><g transform="translate(380 400) rotate(200) scale(1.1)"><path d="M0 0 C 18 -30 52 -34 70 -20 C 52 -2 24 8 0 0 Z" fill="#3f7a46"/><path d="M0 0 C 24 -12 46 -18 70 -20" stroke="#2c5a31" stroke-width="1.5" fill="none"/></g>
+  
+        <rect x="150" y="190" width="200" height="56" rx="10" fill="url(#g)"/>
+        <rect x="160" y="200" width="180" height="6" rx="3" fill="#fff" opacity=".4"/>
+        <rect x="140" y="242" width="220" height="140" rx="26" fill="url(#b)"/>
+        <rect x="152" y="252" width="14" height="118" rx="7" fill="#fff" opacity=".35"/>
+        
+    <rect x="185" y="266" width="130" height="92" rx="6" fill="#fffdf8" opacity=".95"/>
+    <text x="250" y="304" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="url(#g)" font-weight="bold">Glow</text>
+    <text x="250" y="324" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#2f5d34">by Maria</text>
+    <text x="250" y="344" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" letter-spacing="1.5" fill="#6b5a3a">ROSE DAY CREAM</text>
+  <path d="M400 110 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="url(#g)"/>
+</svg>
