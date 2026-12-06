@@ -11,7 +11,7 @@ import { PrismaClient } from '@prisma/client';
 import { categories, products, reviews, defaultSettings, productSvg } from './seed-data';
 
 const prisma = new PrismaClient();
-const IMG_DIR = path.join(__dirname, '..', 'uploads', 'products');
+const IMG_DIR = path.join(__dirname, '..', 'public', 'uploads', 'products');
 const slugify = (s: string) => s.toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 async function main() {

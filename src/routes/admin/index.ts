@@ -1,7 +1,9 @@
 import { Router } from 'express';
 import crypto from 'crypto';
 import path from 'path';
+import fs from 'fs/promises';
 import multer from 'multer';
+import { put } from '@vercel/blob';
 import { z } from 'zod';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
@@ -87,16 +89,22 @@ admin.delete('/products/:id', async (req, res) => {
 
 const MIME_EXT: Record<string, string> = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif' };
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: config.uploadsDir,
-    filename: (_req, file, cb) => cb(null, `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${MIME_EXT[file.mimetype]}`),
-  }),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 4 * 1024 * 1024 }, // Vercel functions accept request bodies up to 4.5 MB
   fileFilter: (_req, file, cb) => cb(null, file.mimetype in MIME_EXT),
 });
-admin.post('/upload', upload.single('image'), (req, res) => {
-  if (!req.file) throw badRequest('Please upload a JPG, PNG, WEBP or GIF image (max 5MB).');
-  res.status(201).json({ url: `/uploads/${path.basename(req.file.filename)}` });
+admin.post('/upload', upload.single('image'), async (req, res) => {
+  if (!req.file) throw badRequest('Please upload a JPG, PNG, WEBP or GIF image (max 4MB).');
+  const name = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${MIME_EXT[req.file.mimetype]}`;
+
+  if (config.useBlob) {
+    // production (Vercel): store in Vercel Blob and return its public URL
+    const blob = await put(`products/${name}`, req.file.buffer, { access: 'public', contentType: req.file.mimetype });
+    return res.status(201).json({ url: blob.url });
+  }
+  // local development: save next to the sample images
+  await fs.writeFile(path.join(config.uploadsDir, name), req.file.buffer);
+  res.status(201).json({ url: `/uploads/${name}` });
 });
 
 // ---------- categories ----------

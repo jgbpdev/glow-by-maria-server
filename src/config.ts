@@ -13,6 +13,9 @@ export const config = {
   jwtExpiresIn: (process.env.JWT_EXPIRES_IN || '14d') as `${number}d`,
   frontendOrigins: (process.env.FRONTEND_ORIGIN || 'http://localhost:3000')
     .split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean),
-  uploadsDir: path.join(__dirname, '..', 'uploads'),
+  // served from public/ by Vercel's CDN in production, by express.static locally
+  uploadsDir: path.join(__dirname, '..', 'public', 'uploads'),
+  // admin image uploads go to Vercel Blob when a Blob store is connected
+  useBlob: Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID),
   cookieName: 'gbm_token',
 };

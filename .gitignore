@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .env
+.env*.local
+.vercel
 .pgdata/
-uploads/*
-!uploads/.gitkeep
-!uploads/products/
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/products/

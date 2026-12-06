@@ -60,6 +60,7 @@ Change the password from the admin panel after the first login.
 | `DATABASE_URL` | PostgreSQL connection string |
 | `JWT_SECRET` / `JWT_EXPIRES_IN` | Token signing secret and lifetime |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | First admin account (used by the seed) |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token – admin image uploads go to Blob when set (added automatically when a Blob store is connected) |
 
 ## API overview
 
@@ -71,14 +72,18 @@ Change the password from the admin panel after the first login.
 | Forms | `POST /api/contact`, `POST /api/subscribe` |
 | Admin | `/api/admin/stats`, `/products`, `/upload`, `/categories`, `/orders`, `/coupons`, `/customers`, `/subscribers`, `/reviews`, `/messages`, `/settings` |
 
-Uploaded and sample product images are served from `/uploads`.
+Sample product images are served from `/uploads` (`public/uploads/`); admin uploads go to Vercel Blob in production.
 
 ## Deployment
 
-1. Create a PostgreSQL database (Neon, Supabase, Railway or a VPS) and set `DATABASE_URL`.
-2. `npm ci && npm run build && npm run db:deploy && npm run db:seed`
-3. Run `npm start` with `NODE_ENV=production`, a strong `JWT_SECRET` and `FRONTEND_ORIGIN=https://ladyglamourbd.com`.
-4. Keep the `uploads/` folder on persistent storage.
+**Vercel (recommended):** import this repo as a Vercel project (Express is detected automatically from
+`src/index.ts`), connect a **Neon** PostgreSQL database and a **public Blob** store from the Storage tab, and set
+`JWT_SECRET`, `JWT_EXPIRES_IN`, `FRONTEND_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Run `npm run db:deploy` and
+`npm run db:seed` once from your computer against the Neon direct connection string. Sample images in
+`public/uploads` are served by Vercel's CDN; admin uploads are stored in Vercel Blob.
+
+**Any Node host:** `npm ci && npm run build && npm run db:deploy && npm run db:seed`, then `npm start` with
+`NODE_ENV=production`, a strong `JWT_SECRET` and `FRONTEND_ORIGIN`. Keep `public/uploads/` on persistent storage.
 
 ## Project structure
 
@@ -88,12 +93,13 @@ prisma/
   migrations/            SQL migrations
   seed.ts, seed-data.ts  admin account, settings, coupons, sample catalog
 src/
-  index.ts, app.ts       server bootstrap and Express app
+  index.ts               entry point (exports the app for Vercel, listens locally)
+  create-app.ts          Express app setup
   config.ts              environment configuration
   routes/                catalog, auth, orders, admin
   services/              order, coupon, product, settings logic
   middleware/            JWT auth, error handling, rate limiting
   lib/                   Prisma client, JWT helpers, validation utilities
 scripts/local-db.ts      local PostgreSQL for development
-uploads/                 product images
+public/uploads/          sample product images (served by Vercel's CDN)
 ```

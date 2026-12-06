@@ -13,7 +13,7 @@ import { admin } from './routes/admin';
 
 export function createApp() {
   const app = express();
-  fs.mkdirSync(config.uploadsDir, { recursive: true });
+  if (!process.env.VERCEL) fs.mkdirSync(config.uploadsDir, { recursive: true }); // read-only filesystem on Vercel
 
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
